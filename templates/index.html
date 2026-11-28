@@ -1,1 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} | Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
 
+    <!-- Multi-Color 3D Ambient Scene -->
+    <div class="bg-scene">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-violet"></div>
+        <div class="orb orb-emerald"></div>
+        <div class="perspective-grid"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">KORRA PAVAN KALYAN NAIK<span>.</span></a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#services">Services</a>
+               <a href="{{ url_for('static', filename='Korra_Pavan_Kalyan_Naik_Resume.pdf') }}" target="_blank" rel="noopener" class="btn btn-outline">📄 View Resume</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-text animate-fade-up">
+                <p class="badge">
+                    <span class="pulse-dot"></span> {{ data.location }} • On Site , Hybrid ,Remote Ready
+                </p>
+                <h1>{{ data.name }}</h1>
+                <p class="subtitle">{{ data.tagline }}</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Explore Live Apps</a>
+                    <a href="{{ url_for('download_resume') }}" target="_blank" rel="noopener" class="btn btn-outline">📄 View Resume</a>
+                    <a href="#contact" class="btn btn-outline">Start a Conversation</a>
+                </div>
+            </div>
+
+            <!-- Alternating 20s Cycle: 10s 3D Coding Cube -> 10s 3D Pen Writing on Book -->
+            <div class="hero-3d-stage">
+                <!-- Mode A: 3D Coding Cube (Frontend & Backend) -->
+                <div class="stage-mode mode-coding">
+                    <div class="orbit-ring ring-1"></div>
+                    <div class="orbit-ring ring-2"></div>
+                    <div class="cube-wrapper">
+                        <div class="cube">
+                            <div class="face front">PYTHON</div>
+                            <div class="face back">FLASK</div>
+                            <div class="face right">SQLITE / API</div>
+                            <div class="face left">HTML / CSS</div>
+                            <div class="face top">AI / ML & DSA</div>
+                            <div class="face bottom">AWS / UI/UX</div>
+                        </div>
+                    </div>
+                    <span class="stage-caption coding-caption">Frontend, Backend, Cloud & AI</span>
+                </div>
+
+                <!-- Mode B: 3D Book + Animated Pen (Writing Skills) -->
+                <div class="stage-mode mode-writing">
+                    <div class="book-3d">
+                        <div class="book-cover"></div>
+                        <div class="book-page">
+                            <div class="writing-lines">
+                                 <span class="w-line l1">WRITER</span>
+                                <span class="w-line l2">SCRIPTS</span>
+                                <span class="w-line l3">GHOSTWRITING</span>
+                                <span class="w-line l4">CONTENT & CREATIVE WRITER</span>
+                               
+                            </div>
+                        </div>
+                        <div class="pen-3d">
+                            <div class="pen-nib"></div>
+                            <div class="pen-body"></div>
+                        </div>
+                    </div>
+                    <span class="stage-caption writing-caption">Writing & Storytelling</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About & Technical Stack</h2>
+            <div class="glass-panel about-box">
+                <p class="about-text">{{ data.about }}</p>
+                <p class="edu-text"><strong>Education:</strong> {{ data.education }}</p>
+            </div>
+
+            <div class="skills-grid">
+                {% for category, items in data.skills.items() %}
+                <div class="card-3d-wrap">
+                    <div class="card glass-card">
+                        <h3>{{ category }}</h3>
+                        <div class="tags">
+                            {% for skill in items %}
+                            <span class="tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title">Internship Experience</h2>
+            <div class="experience-grid">
+                {% for exp in data.experience %}
+                <div class="card-3d-wrap">
+                    <div class="card glass-card exp-card">
+                        <div class="exp-meta">
+                            <span class="exp-period">{{ exp.period }}</span>
+                            <span class="exp-loc">{{ exp.location }}</span>
+                        </div>
+                        <h3>{{ exp.role }}</h3>
+                        <p class="company-name">{{ exp.company }}</p>
+                        <ul class="exp-list">
+                            {% for point in exp.highlights %}
+                            <li>{{ point }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                {% for project in data.projects %}
+                <div class="card-3d-wrap">
+                    <div class="card glass-card project-card">
+                        <div class="card-top-row">
+                            <div class="window-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="project-pill {% if 'Live' in project.badge %}pill-live{% endif %}">{{ project.badge }}</span>
+                        </div>
+                        <h3>{{ project.title }}</h3>
+                        <p class="tech-stack">{{ project.tech }}</p>
+                        <p class="card-desc">{{ project.description }}</p>
+                        <div class="card-footer">
+                            {% if project.link != "#" %}
+                            <a href="{{ project.link }}" target="_blank" class="card-link">Launch Live App <span>→</span></a>
+                            {% else %}
+                            <span class="card-status">● Python Web Project</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Freelance Services</h2>
+            <div class="grid-2">
+                {% for service in data.services %}
+                <div class="card-3d-wrap">
+                    <div class="card glass-card service-card">
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.details }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container contact-wrapper">
+            <div class="glass-panel contact-panel">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="contact-sub">Available for software development roles, cloud/AI engineering, and scriptwriting or ghostwriting projects.</p>
+
+                {% if message_sent %}
+                <div class="alert-success">✓ Message received! I will get back to you shortly.</div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('home') }}" class="contact-form">
+                    <div class="input-row">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="input-row">
+                        <input type="tel" name="phone" placeholder="Your Contact Number (e.g., +91 98765 43210)">
+                        <input type="text" name="location" placeholder="Your City / Location">
+                    </div>
+                    <textarea name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+
+                <div class="social-links">
+                    <a href="mailto:{{ data.email }}"target="_blank">Email</a>
+                    <span>•</span>
+                    <a href="{{ data.github }}" target="_blank">GitHub</a>
+                    <span>•</span>
+                    <a href="{{ data.linkedin }}" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 {{ data.name }}. Engineered with Python & Flask.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
