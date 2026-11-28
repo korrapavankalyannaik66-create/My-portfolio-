@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox | {{ data.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .inbox-wrap { padding: 70px 0; }
+        .inbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .msg-table-box { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+        }
+        th, td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            color: var(--cyan);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        td {
+            color: var(--text);
+            font-size: 0.93rem;
+        }
+        .msg-body {
+            color: var(--muted);
+            white-space: pre-wrap;
+            max-width: 320px;
+        }
+        .empty-msg {
+            color: var(--muted);
+            padding: 12px 0;
+        }
+        .btn-delete {
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            border-color: rgba(244, 63, 94, 0.5);
+            color: #fda4af;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-violet"></div>
+        <div class="perspective-grid"></div>
+    </div>
+
+    <section class="inbox-wrap">
+        <div class="container">
+            <div class="inbox-top">
+                <h1 class="section-title" style="margin-bottom: 0;">Contact Messages ({{ messages|length }})</h1>
+                <a href="{{ url_for('home') }}" class="btn btn-outline">← Back to Portfolio</a>
+            </div>
+
+            <div class="glass-panel msg-table-box">
+                {% if messages %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Message</th>
+                            <th>Received</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in messages %}
+                        <tr>
+                            <td>{{ m.id }}</td>
+                            <td><strong>{{ m.name }}</strong></td>
+                            <td><a href="mailto:{{ m.email }}" style="color: var(--cyan);">{{ m.email }}</a></td>
+                            <td>{{ m.phone or "—" }}</td>
+                            <td>{{ m.location or "—" }}</td>
+                            <td class="msg-body">{{ m.message }}</td>
+                            <td style="color: var(--muted); font-size: 0.85rem;">{{ m.created_at }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_message', msg_id=m.id) }}" onsubmit="return confirm('Delete message #{{ m.id }}?');">
+                                    <button type="submit" class="btn btn-outline btn-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="empty-msg">No messages received yet. Submit the contact form on the home page to test.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</body>
+</html>

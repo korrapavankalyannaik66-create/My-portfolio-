@@ -1,1 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox Login | {{ data.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 0;
+        }
+        .login-title {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+        .login-sub {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+        }
+        .alert-error {
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(5, 8, 17, 0.78);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .back-link:hover {
+            color: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-violet"></div>
+        <div class="perspective-grid"></div>
+    </div>
 
+    <div class="login-wrap">
+        <div class="glass-panel login-box">
+            <h1 class="login-title">Inbox Sign In</h1>
+            <p class="login-sub">Enter your admin credentials to view contact messages.</p>
+
+            {% if error %}
+            <div class="alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <input type="hidden" name="next" value="{{ next_url }}">
+                <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+                <input type="password" name="password" placeholder="Password" autocomplete="new-password" required>
+                <button type="submit" class="btn btn-primary btn-full">Unlock Inbox</button>
+            </form>
+
+            <a href="{{ url_for('home') }}" class="back-link">← Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>
